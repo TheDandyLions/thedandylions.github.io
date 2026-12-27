@@ -20,6 +20,7 @@ h1,h2,h3,p{margin:0}h1{font:bold min(11.7vw,184px)/.99 Arial,sans-serif;letter-s
 aside{background:#ff6137;color:#171510;padding:clamp(18px,2vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
 aside h2,section h2,footer a:first-child{font:italic bold min(4.9vw,77px)/1 Georgia,serif;letter-spacing:-.065em}
 aside p{margin-top:12px;line-height:1.45;max-width:34em}aside a:hover{color:white}
+#desc{white-space:pre-line;overflow-wrap:anywhere}
 #choices{display:grid;grid-template-columns:1fr 1fr;gap:1em;margin:16px 0 6vw}
 #choices button{text-align:left;border-top:2px solid;padding:15px 0;display:flex;align-items:center;gap:14px;font-weight:bold;font-size:clamp(19px,2vw,32px)}
 #choices button[aria-pressed=true]{border-color:var(--red)}#choices button[aria-pressed=true] span{background:var(--red);color:black}
@@ -98,7 +99,7 @@ footer{border-top:2px solid;padding:26px 0 46px;text-transform:none}footer a:fir
 </div>
 <script>
 const films=[
-['bF375_-gb_0','Tangerine','The Dandy Lions feat. Squadda B','Two blocks of multicolored clay. Thousands of photos. About 50 scenes shot and 20 that made the cut.'],
+['bF375_-gb_0','Tangerine','The Dandy Lions feat. Squadda B',"Call me Clay Ache'n cause im play dohhhhpe.\n\nI made this stop motion claymation music video in a couple weeks. No AI.\n\nI made the song without a computer. I used a Roland SP-404MKII. It’s a sampler that lets me record my own sounds, play them on the pads and build the song one layer at a time.\n\nSloppy handmade art. If you support real art and hate AI, consider supporting artists like me on Venmo "],
 ['ed8ZBhOsNq4','Cruisin’','The Dandy Lions','Derek made his first stop motion video in one night on Halloween.']
 ];
 const el=id=>document.getElementById(id),buttons=[...document.querySelectorAll('#choices button')];
@@ -107,6 +108,13 @@ const [id,name,artist,description]=films[i],box=el('screen');
 buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
 el('num').textContent='0'+(i+1)+' / 02';
 el('title').textContent=name;el('credit').textContent=artist;el('desc').textContent=description;
+if(id==='bF375_-gb_0'){
+ const tip=document.createElement('a');
+ tip.href='https://venmo.com/u/derek-sheiring';
+ tip.textContent='@derek-sheiring';
+ tip.style.textDecoration='underline';
+ el('desc').append(tip);
+}
 const url='https://youtu.be/'+id;el('watch').href=url;
 
 const play=document.createElement('a');play.className='play';play.href=url;play.textContent='Play video';play.setAttribute('aria-label','Play '+name);
